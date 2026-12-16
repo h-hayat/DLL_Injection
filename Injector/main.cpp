@@ -95,7 +95,7 @@ bool Inject(const wchar_t* processName, const char* dllPath) {
 
 int main() {
     std::wstring processName = L"TestApp.exe";
-    const char* dllPath = "C:\\Users\\Hayat\\Documents\\Visual Studio 2019\\repos\\Project\\Hook\\Release\\Hook.dll";
+    const char* dllPath = "C:\\Users\\Badshah\\Documents\\Project\\Hook\\Release\\Hook.dll";
 
     std::cout << "================================\n";
     std::cout << "          DLL Injector\n";
