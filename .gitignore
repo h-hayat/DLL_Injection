@@ -10,6 +10,7 @@
 *.vcxproj.user
 *.vcxproj.filters.user
 *.rsuser
+.gitignore
 
 # =====================================
 # Build output
