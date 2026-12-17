@@ -11,7 +11,7 @@ void EnableFunctionHook() {
     DWORD funcAddress = (DWORD)GetModuleHandleA(NULL) + 0x1000; //Base + RVA (because of ASLR)
 
     const DWORD instructionSize = 5;
-    DWORD relativeAddress = (DWORD)Licensed - funcAddress - instructionSize;
+    DWORD relativeAddress = (DWORD)Licensed - (funcAddress + instructionSize);
 
     printf("[+] RelativeAddress : 0x%X\n", relativeAddress);
 
@@ -28,11 +28,11 @@ void EnableFunctionHook() {
 
     VirtualProtect((LPVOID)funcAddress, instructionSize, oldProtect, &oldProtect);
 
-    printf("[+] JMP written at 0x%X\n", (DWORD)funcAddress);
+    printf("[+] JMP written at 0x%X\n\n", (DWORD)funcAddress);
 }
 
 void initHook() {
-    printf("[+] Thread started\n");
+    printf("\n\n[+] Thread started...");
     EnableFunctionHook();
 }
 
